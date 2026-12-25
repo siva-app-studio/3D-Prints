@@ -1,0 +1,31 @@
+[project]
+name = "portable-monitor-stand"
+version = "0.0.1"
+description = "Parametric, 3D-printable stand for portable monitors"
+readme = "README.md"
+authors = [
+    { name = "siva-app-studio", email = "34608465+siva-app-studio@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "build123d>=0.15,<0.16",
+    "matplotlib>=3.10",
+]
+
+[project.scripts]
+monitor-stand = "monitor_stand.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=9",
+]
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "monitor_stand"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
